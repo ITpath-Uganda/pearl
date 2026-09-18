@@ -218,11 +218,17 @@
   // ---- mobile menu ----
   var navLinks = document.getElementById("navLinks");
   var menuToggle = document.getElementById("menuToggle");
+  function closeMobileMenu(){
+    navLinks.classList.remove("open");
+  }
   menuToggle.addEventListener("click", function(){
     navLinks.classList.toggle("open");
   });
   navLinks.addEventListener("click", function(e){
-    if (e.target.tagName === "A") navLinks.classList.remove("open");
+    if (e.target.tagName === "A") closeMobileMenu();
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth > 720) closeMobileMenu();
   });
 
   // ---- whatsapp bubble ----
