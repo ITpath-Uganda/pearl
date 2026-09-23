@@ -42,22 +42,36 @@
 
   // ---- render products ----
   var grid = document.getElementById("productGrid");
-  PRODUCTS.forEach(function(p){
-    var card = document.createElement("div");
-    card.className = "p-card";
-    card.innerHTML =
-      '<div class="p-img"><img src="'+p.img+'" alt="'+p.name+'"></div>' +
-      '<div class="p-body">' +
-        '<div class="p-tag"><span class="hex-bullet"></span>'+p.size+'</div>' +
-        '<h3>'+p.name+'</h3>' +
-        '<p class="p-desc">'+p.desc+'</p>' +
-        '<div class="p-foot">' +
-          '<div class="p-price">'+formatUGX(p.price)+'<small>per box</small></div>' +
-          '<button class="add-btn" data-id="'+p.id+'">Add to cart</button>' +
-        '</div>' +
-      '</div>';
-    grid.appendChild(card);
-  });
+  if (grid) {
+    PRODUCTS.forEach(function(p){
+      var card = document.createElement("div");
+      card.className = "p-card";
+      card.innerHTML =
+        '<div class="p-img"><img src="'+p.img+'" alt="'+p.name+'"></div>' +
+        '<div class="p-body">' +
+          '<div class="p-tag"><span class="hex-bullet"></span>'+p.size+'</div>' +
+          '<h3>'+p.name+'</h3>' +
+          '<p class="p-desc">'+p.desc+'</p>' +
+          '<div class="p-foot">' +
+            '<div class="p-price">'+formatUGX(p.price)+'<small>per box</small></div>' +
+            '<button class="add-btn" data-id="'+p.id+'">Add to cart</button>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    grid.addEventListener("click", function(e){
+      var btn = e.target.closest(".add-btn");
+      if (!btn) return;
+      addToCart(btn.getAttribute("data-id"));
+      btn.textContent = "Added ✓";
+      btn.classList.add("added");
+      setTimeout(function(){
+        btn.textContent = "Add to cart";
+        btn.classList.remove("added");
+      }, 1200);
+    });
+  }
 
   // ---- cart state ----
   var cart = {};
@@ -93,13 +107,17 @@
   var cartTotalEl = document.getElementById("cartTotal");
 
   function renderCart(){
-    var count = cartCount();
-    if (count > 0){
-      cartBadge.style.display = "flex";
-      cartBadge.textContent = count;
-    } else {
-      cartBadge.style.display = "none";
+    if (cartBadge) {
+      var count = cartCount();
+      if (count > 0){
+        cartBadge.style.display = "flex";
+        cartBadge.textContent = count;
+      } else {
+        cartBadge.style.display = "none";
+      }
     }
+
+    if (!drawerBody || !drawerFoot) return;
 
     var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0; });
     if (ids.length === 0){
@@ -128,7 +146,7 @@
         '</div>';
     });
     drawerBody.innerHTML = html;
-    cartTotalEl.textContent = formatUGX(cartTotal());
+    if (cartTotalEl) cartTotalEl.textContent = formatUGX(cartTotal());
   }
 
   function addToCart(id){
@@ -149,41 +167,35 @@
     renderCart();
   }
 
-  grid.addEventListener("click", function(e){
-    var btn = e.target.closest(".add-btn");
-    if (!btn) return;
-    addToCart(btn.getAttribute("data-id"));
-    btn.textContent = "Added ✓";
-    btn.classList.add("added");
-    setTimeout(function(){
-      btn.textContent = "Add to cart";
-      btn.classList.remove("added");
-    }, 1200);
-  });
-
-  drawerBody.addEventListener("click", function(e){
-    var plus = e.target.closest(".qty-plus");
-    var minus = e.target.closest(".qty-minus");
-    var rem = e.target.closest(".ci-remove");
-    if (plus) changeQty(plus.getAttribute("data-id"), 1);
-    if (minus) changeQty(minus.getAttribute("data-id"), -1);
-    if (rem) removeItem(rem.getAttribute("data-id"));
-  });
+  if (drawerBody) {
+    drawerBody.addEventListener("click", function(e){
+      var plus = e.target.closest(".qty-plus");
+      var minus = e.target.closest(".qty-minus");
+      var rem = e.target.closest(".ci-remove");
+      if (plus) changeQty(plus.getAttribute("data-id"), 1);
+      if (minus) changeQty(minus.getAttribute("data-id"), -1);
+      if (rem) removeItem(rem.getAttribute("data-id"));
+    });
+  }
 
   // ---- drawer open/close ----
   var overlay = document.getElementById("overlay");
   var drawer = document.getElementById("cartDrawer");
   function openDrawer(){
+    if (!overlay || !drawer) return;
     overlay.classList.add("open");
     drawer.classList.add("open");
   }
   function closeDrawer(){
+    if (!overlay || !drawer) return;
     overlay.classList.remove("open");
     drawer.classList.remove("open");
   }
-  document.getElementById("cartToggle").addEventListener("click", openDrawer);
-  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
-  overlay.addEventListener("click", closeDrawer);
+  var cartToggle = document.getElementById("cartToggle");
+  if (cartToggle) cartToggle.addEventListener("click", openDrawer);
+  var drawerClose = document.getElementById("drawerClose");
+  if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+  if (overlay) overlay.addEventListener("click", closeDrawer);
 
   // ---- checkout ----
   function buildOrderText(){
@@ -197,55 +209,71 @@
     lines.push("Total: " + formatUGX(cartTotal()));
     return lines.join("\n");
   }
-  document.getElementById("checkoutWA").addEventListener("click", function(){
-    var text = encodeURIComponent(buildOrderText());
-    window.open("https://wa.me/256772982299?text=" + text, "_blank");
-  });
-  document.getElementById("checkoutCall").addEventListener("click", function(){
-    window.location.href = "tel:+256772982299";
-  });
+  var checkoutWA = document.getElementById("checkoutWA");
+  if (checkoutWA) {
+    checkoutWA.addEventListener("click", function(){
+      var text = encodeURIComponent(buildOrderText());
+      window.open("https://wa.me/256772982299?text=" + text, "_blank");
+    });
+  }
+
+  var checkoutCall = document.getElementById("checkoutCall");
+  if (checkoutCall) {
+    checkoutCall.addEventListener("click", function(){
+      window.location.href = "tel:+256772982299";
+    });
+  }
 
   // ---- contact form -> whatsapp ----
-  document.getElementById("contactForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = document.getElementById("cf-name").value.trim();
-    var phone = document.getElementById("cf-phone").value.trim();
-    var msg = document.getElementById("cf-msg").value.trim();
-    var text = "Hello Pearl Climate Mitigation,\nName: " + name + "\nPhone: " + phone + "\nMessage: " + msg;
-    window.open("https://wa.me/256772982299?text=" + encodeURIComponent(text), "_blank");
-  });
+  var contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("cf-name").value.trim();
+      var phone = document.getElementById("cf-phone").value.trim();
+      var msg = document.getElementById("cf-msg").value.trim();
+      var text = "Hello Pearl Climate Mitigation,\nName: " + name + "\nPhone: " + phone + "\nMessage: " + msg;
+      window.open("https://wa.me/256772982299?text=" + encodeURIComponent(text), "_blank");
+    });
+  }
 
   // ---- mobile menu ----
   var navLinks = document.getElementById("navLinks");
   var menuToggle = document.getElementById("menuToggle");
-  function closeMobileMenu(){
-    navLinks.classList.remove("open");
+  if (navLinks && menuToggle) {
+    function closeMobileMenu(){
+      navLinks.classList.remove("open");
+    }
+    menuToggle.addEventListener("click", function(){
+      navLinks.classList.toggle("open");
+    });
+    navLinks.addEventListener("click", function(e){
+      if (e.target.tagName === "A") closeMobileMenu();
+    });
+    window.addEventListener("resize", function(){
+      if (window.innerWidth > 720) closeMobileMenu();
+    });
   }
-  menuToggle.addEventListener("click", function(){
-    navLinks.classList.toggle("open");
-  });
-  navLinks.addEventListener("click", function(e){
-    if (e.target.tagName === "A") closeMobileMenu();
-  });
-  window.addEventListener("resize", function(){
-    if (window.innerWidth > 720) closeMobileMenu();
-  });
 
   // ---- whatsapp bubble ----
   var waBubble = document.getElementById("waBubble");
   var waClosed = false;
   try { waClosed = localStorage.getItem("pcm_wa_dismissed") === "1"; } catch(e){}
-  if (!waClosed){
+  if (waBubble && !waClosed){
     setTimeout(function(){ waBubble.classList.add("show"); }, 2200);
   }
-  document.getElementById("waBubbleClose").addEventListener("click", function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    waBubble.classList.remove("show");
-    try { localStorage.setItem("pcm_wa_dismissed", "1"); } catch(err){}
-  });
+  var waBubbleClose = document.getElementById("waBubbleClose");
+  if (waBubbleClose && waBubble) {
+    waBubbleClose.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      waBubble.classList.remove("show");
+      try { localStorage.setItem("pcm_wa_dismissed", "1"); } catch(err){}
+    });
+  }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yearNode = document.getElementById("year");
+  if (yearNode) yearNode.textContent = new Date().getFullYear();
 
   renderCart();
 })();
