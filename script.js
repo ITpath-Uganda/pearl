@@ -68,7 +68,7 @@
       btn.classList.add("added");
       setTimeout(function(){
         btn.textContent = "Add to cart";
-        btn.classList.remove("added");
+        btn.classList.remove("added"); 
       }, 1200);
     });
   }
