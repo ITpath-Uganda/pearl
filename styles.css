@@ -273,9 +273,9 @@
   .hero-visual img{
     position:relative;
     width:100%;
-    max-width:400px;
+    max-width:480px;
     filter:drop-shadow(0 30px 46px rgba(0,0,0,0.55));
-    transform:rotate(-2.5deg);
+    transform:none;
   }
 
   .page-hero{
@@ -730,6 +730,7 @@
     .menu-toggle{display:flex; align-items:center; justify-content:center;}
     .hero-grid, .about-grid, .career-layout, .contact-grid{grid-template-columns:minmax(0,1fr); gap:32px;}
     .hero-visual{order:-1; margin-bottom:0;}
+    .hero-visual img{max-width:340px;}
     .about-visual{order:-1;}
     .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .process-row{grid-template-columns:repeat(2,minmax(0,1fr));}
