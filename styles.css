@@ -274,6 +274,7 @@
     position:relative;
     width:100%;
     max-width:480px;
+    border-radius:30px;
     filter:drop-shadow(0 30px 46px rgba(0,0,0,0.55));
     transform:none;
   }
@@ -755,6 +756,7 @@
   @media (max-width: 480px){
     .wrap{padding:0 18px;}
     .page-shell{padding:56px 0;}
+    .hero-visual img{border-radius:12px;}
     .page-hero{padding:52px 0 42px;}
     .brand-text span{display:none;}
     .about-visual{padding:20px;}
