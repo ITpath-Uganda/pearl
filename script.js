@@ -275,5 +275,86 @@
   var yearNode = document.getElementById("year");
   if (yearNode) yearNode.textContent = new Date().getFullYear();
 
+  // ---- gallery lightbox ----
+  (function(){
+    var cards = document.querySelectorAll(".modern-card");
+    if (!cards.length) return;
+
+    var overlay = document.createElement("div");
+    overlay.className = "gallery-lightbox-overlay";
+    var modal = document.createElement("div");
+    modal.className = "gallery-lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = [
+      '<button class="lightbox-close" aria-label="Close gallery image">&times;</button>',
+      '<button class="lightbox-nav lightbox-prev" aria-label="Previous image">&#10094;</button>',
+      '<div class="lightbox-content">',
+        '<img alt="Gallery preview" class="lightbox-image" />',
+        '<div class="lightbox-meta">',
+          '<span class="lightbox-tag"></span>',
+          '<h3 class="lightbox-title"></h3>',
+        '</div>',
+      '</div>',
+      '<button class="lightbox-nav lightbox-next" aria-label="Next image">&#10095;</button>'
+    ].join("");
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(modal);
+
+    var imageEl = modal.querySelector(".lightbox-image");
+    var tagEl = modal.querySelector(".lightbox-tag");
+    var titleEl = modal.querySelector(".lightbox-title");
+    var closeBtn = modal.querySelector(".lightbox-close");
+    var prevBtn = modal.querySelector(".lightbox-prev");
+    var nextBtn = modal.querySelector(".lightbox-next");
+    var galleryItems = Array.prototype.slice.call(cards);
+    var currentIndex = 0;
+
+    function openLightbox(index){
+      currentIndex = index;
+      var item = galleryItems[currentIndex];
+      if (!item) return;
+      var img = item.querySelector("img");
+      var cap = item.querySelector("figcaption");
+      var tag = cap ? cap.querySelector(".card-tag") : null;
+      var title = cap ? cap.querySelector("strong") : null;
+      imageEl.src = img ? img.getAttribute("src") : "";
+      imageEl.alt = img ? img.getAttribute("alt") : "";
+      tagEl.textContent = tag ? tag.textContent : "Gallery";
+      titleEl.textContent = title ? title.textContent : "Pearl gallery";
+      overlay.classList.add("show");
+      modal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox(){
+      overlay.classList.remove("show");
+      modal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    function moveLightbox(direction){
+      var nextIndex = (currentIndex + direction + galleryItems.length) % galleryItems.length;
+      openLightbox(nextIndex);
+    }
+
+    cards.forEach(function(card, index){
+      card.addEventListener("click", function(){ openLightbox(index); });
+    });
+
+    overlay.addEventListener("click", closeLightbox);
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", function(){ moveLightbox(-1); });
+    nextBtn.addEventListener("click", function(){ moveLightbox(1); });
+
+    document.addEventListener("keydown", function(e){
+      if (!modal.classList.contains("show")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") moveLightbox(1);
+      if (e.key === "ArrowLeft") moveLightbox(-1);
+    });
+  })();
+
   renderCart();
 })();
