@@ -275,6 +275,21 @@
   var yearNode = document.getElementById("year");
   if (yearNode) yearNode.textContent = new Date().getFullYear();
 
+  // ---- home hero slideshow ----
+  (function(){
+    var slides = Array.prototype.slice.call(document.querySelectorAll("#home .hero-background"));
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var currentIndex = 0;
+    window.setInterval(function(){
+      slides[currentIndex].classList.remove("is-active");
+      slides[currentIndex].setAttribute("aria-hidden", "true");
+      currentIndex = (currentIndex + 1) % slides.length;
+      slides[currentIndex].classList.add("is-active");
+      slides[currentIndex].setAttribute("aria-hidden", "false");
+    }, 4000);
+  })();
+
   // ---- featured gallery slideshow ----
   (function(){
     var slideshow = document.getElementById("gallerySlideshow");
