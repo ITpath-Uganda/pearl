@@ -275,6 +275,55 @@
   var yearNode = document.getElementById("year");
   if (yearNode) yearNode.textContent = new Date().getFullYear();
 
+  // ---- featured gallery slideshow ----
+  (function(){
+    var slideshow = document.getElementById("gallerySlideshow");
+    if (!slideshow) return;
+
+    var slides = Array.prototype.slice.call(slideshow.querySelectorAll(".gallery-slide"));
+    var dots = Array.prototype.slice.call(slideshow.querySelectorAll(".slideshow-dot"));
+    var previous = slideshow.querySelector(".slideshow-prev");
+    var next = slideshow.querySelector(".slideshow-next");
+    var toggle = slideshow.querySelector(".slideshow-toggle");
+    var currentIndex = 0;
+    var timer = null;
+    var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function showSlide(index){
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach(function(slide, slideIndex){
+        var active = slideIndex === currentIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+        slide.inert = !active;
+      });
+      dots.forEach(function(dot, dotIndex){
+        var active = dotIndex === currentIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function updateAutoplay(){
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      toggle.textContent = paused ? "Play" : "Pause";
+      toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      if (!paused) timer = window.setInterval(function(){ showSlide(currentIndex + 1); }, 5000);
+    }
+
+    previous.addEventListener("click", function(){ showSlide(currentIndex - 1); });
+    next.addEventListener("click", function(){ showSlide(currentIndex + 1); });
+    dots.forEach(function(dot, index){
+      dot.addEventListener("click", function(){ showSlide(index); });
+    });
+    toggle.addEventListener("click", function(){
+      paused = !paused;
+      updateAutoplay();
+    });
+    updateAutoplay();
+  })();
+
   // ---- gallery lightbox ----
   (function(){
     var cards = document.querySelectorAll(".modern-card");

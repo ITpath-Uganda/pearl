@@ -385,6 +385,68 @@
     justify-content:center;
     gap:22px;
   }
+  .gallery-slideshow{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    aspect-ratio:16 / 7;
+    margin:0 0 28px;
+    border-radius:12px;
+    background:var(--charcoal-900);
+  }
+  .gallery-slide{
+    position:absolute;
+    inset:0;
+    margin:0;
+    opacity:0;
+    transition:opacity .7s ease;
+    pointer-events:none;
+  }
+  .gallery-slide.is-active{opacity:1;}
+  .gallery-slide img{width:100%;height:100%;object-fit:cover;}
+  .slideshow-controls{
+    position:absolute;
+    right:18px;
+    bottom:18px;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .slideshow-button,
+  .slideshow-toggle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:40px;
+    height:40px;
+    padding:0 12px;
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:6px;
+    background:rgba(20,24,26,.72);
+    color:#fff;
+    font-size:13px;
+  }
+  .slideshow-button{width:40px;padding:0;font-size:16px;}
+  .slideshow-button:hover,
+  .slideshow-toggle:hover{background:var(--forest-700);}
+  .slideshow-dots{
+    position:absolute;
+    left:20px;
+    bottom:29px;
+    z-index:1;
+    display:flex;
+    gap:9px;
+  }
+  .slideshow-dot{
+    width:11px;
+    height:11px;
+    padding:0;
+    border:1px solid #fff;
+    border-radius:50%;
+    background:transparent;
+  }
+  .slideshow-dot.is-active{background:#fff;}
   .modern-card{
     position:relative;
     display:inline-block;
@@ -541,6 +603,11 @@
   @media (max-width: 760px){
     .service-grid{grid-template-columns:1fr;}
     .team-grid{grid-template-columns:1fr; gap:16px;}
+    .gallery-slideshow{aspect-ratio:16 / 9;}
+    .slideshow-controls{right:12px;bottom:12px;gap:6px;}
+    .slideshow-button,.slideshow-toggle{min-width:44px;height:44px;padding:0 10px;}
+    .slideshow-button{width:44px;padding:0;}
+    .slideshow-dots{left:14px;bottom:29px;}
     .modern-gallery-grid{gap:16px;}
     .modern-gallery-grid .modern-card{flex-basis:calc(50% - 8px); width:calc(50% - 8px); min-height:0;}
     .modern-gallery-grid .modern-card figcaption{display:none;}
