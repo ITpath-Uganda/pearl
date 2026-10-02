@@ -1098,6 +1098,8 @@
     .footer-grid > :first-child{grid-column:auto;}
     .section-head{align-items:flex-start; flex-direction:column; gap:14px; margin-bottom:32px;}
     .section-head p{max-width:none;}
+    .hero{min-height:280px; padding:24px 0;}
+    .hero-cta-row, .hero-stats{display:none;}
   }
   @media (max-width: 480px){
     .wrap{padding:0 18px;}
