@@ -1094,6 +1094,7 @@
     .premium-inner, .quote-strip{align-items:flex-start;}
   }
   @media (max-width: 760px){
+    .brand-text{display:none;}
     .product-grid{grid-template-columns:1fr;}
     .stat-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
     .team-grid{grid-template-columns:1fr;}
@@ -1111,7 +1112,6 @@
     .modern-gallery-grid .modern-card{flex-basis:calc(50% - 7px); width:calc(50% - 7px);}
     .page-shell{padding:56px 0;}
     .page-hero{padding:52px 0 42px;}
-    .brand-text span{display:none;}
     .about-visual{padding:20px;}
     .about-visual img{max-width:100%;}
     .stat-cards{grid-template-columns:1fr;}
