@@ -313,7 +313,7 @@
     function startSlideTimer(){
       stopSlideTimer();
       if (!reducedMotion.matches && !document.hidden) {
-        slideTimer = window.setInterval(function(){showSlide(currentSlide + 1);}, 6000);
+        slideTimer = window.setInterval(function(){showSlide(currentSlide + 1);}, 4000);
       }
     }
 
@@ -330,12 +330,6 @@
         showSlide(index);
         startSlideTimer();
       });
-    });
-    homeSlider.addEventListener("mouseenter", stopSlideTimer);
-    homeSlider.addEventListener("mouseleave", startSlideTimer);
-    homeSlider.addEventListener("focusin", stopSlideTimer);
-    homeSlider.addEventListener("focusout", function(event){
-      if (!homeSlider.contains(event.relatedTarget)) startSlideTimer();
     });
     document.addEventListener("visibilitychange", startSlideTimer);
     reducedMotion.addEventListener("change", startSlideTimer);
