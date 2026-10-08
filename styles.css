@@ -392,7 +392,7 @@
     gap:24px;
   }
   .services-page .page-hero{
-    min-height:clamp(340px,42vw,520px); display:flex; align-items:center;
+     min-height:clamp(280px,26vw,360px); display:flex; align-items:center;
     background-color:#17221d;
     background-size:cover; background-position:center 48%; padding:72px 0;
   }
@@ -718,9 +718,15 @@
 
   /* ---------- Contact ---------- */
   .contact{background:var(--stone-100);}
-  .contact-page .page-hero{padding:58px 0 50px;}
+  .contact-page .page-hero{padding:58px 0 50px; background-color: #17221d;}
   .contact-page .page-hero .kicker{color:var(--forest-500); font-size:clamp(36px,4vw,52px); line-height:1.12;}
   .contact-page .page-hero h1{font-size:18px; line-height:1.5; max-width:52ch; margin-bottom:0;}
+  .gallery-page .page-hero,
+  .about-page .page-hero,
+  .career-page .page-hero,
+  .products-page .page-hero{
+    min-height:0; padding:58px 0 50px;
+  }
   .contact-page .contact-shell{background:var(--stone-100); padding:64px 0 88px;}
   .contact-grid{
     display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px;
@@ -1006,6 +1012,7 @@
     }
     .menu-toggle{display:flex; align-items:center; justify-content:center;}
     .brand img{height:40px;}
+    .brand-text{display:none;}
     .hero{padding:56px 0 64px;}
     .home-slider{height:620px; min-height:0;}
     .home-slider h1,.home-slider h2{font-size:clamp(36px, 8vw, 46px);}
