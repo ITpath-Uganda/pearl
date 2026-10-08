@@ -970,16 +970,17 @@
     header{position:sticky;}
     nav.links{
       position:absolute; top:100%; left:0; right:0;
-      background:rgba(20,24,26,0.98);
-      backdrop-filter:blur(10px);
+      background:#fff;
       flex-direction:column; gap:0;
-      padding:8px 24px 18px;
+      padding:8px 16px 12px;
       transform:translateY(-12px);
       opacity:0; visibility:hidden; pointer-events:none;
       transition:transform .2s ease, opacity .2s ease, visibility .2s ease;
       z-index:70;
-      border-bottom:1px solid rgba(255,255,255,0.08);
-      box-shadow:0 16px 28px rgba(0,0,0,0.14);
+      border:1px solid var(--line);
+      border-top:0;
+      border-radius:0 0 10px 10px;
+      box-shadow:0 14px 28px rgba(20,30,24,.14);
       max-height:calc(100vh - 72px);
       overflow:auto;
     }
@@ -988,15 +989,34 @@
       opacity:1; visibility:visible; pointer-events:auto;
     }
     nav.links a{
-      padding:16px 0;
-      border-bottom:1px solid rgba(255,255,255,0.08);
+      display:block;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(31,122,77,.12);
       width:100%;
+      border-radius:6px;
+      color:var(--ink);
+      font-size:16px;
+      font-weight:600;
     }
-    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+    nav.links a:last-child{border-bottom:0;}
+    nav.links a:hover,
+    nav.links a:focus-visible{
+      color:var(--forest-700);
+      background:#f1f7f3;
+      border-bottom-color:transparent;
+    }
+    .menu-toggle{
+      display:flex; align-items:center; justify-content:center;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:var(--stone-100);
+      color:var(--forest-700);
+    }
+    .menu-toggle:hover{background:#eaf3ed;}
     .brand img{height:40px;}
     .brand-text{display:none;}
     .hero{padding:56px 0 64px;}
-    .home-slider{height:620px; min-height:0;}
+    .home-slider{height:clamp(420px, 65vh, 500px); min-height:0;}
     .home-slider h1,.home-slider h2{font-size:clamp(36px, 8vw, 46px);}
     .home-slider .home-slide-copy > p:not(.home-slide-eyebrow){font-size:18px;}
     .home-slider-controls{bottom:24px;}
