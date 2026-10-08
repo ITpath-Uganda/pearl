@@ -323,10 +323,11 @@
   .career-page .page-shell{background:var(--stone-100); padding:clamp(64px,7vw,88px) 0;}
   .career-layout{
     display:grid;
-    grid-template-columns:1.2fr 0.8fr;
+    grid-template-columns:minmax(0, 1fr);
     gap:28px;
   }
   .career-page .career-card{padding:32px; border-radius:4px;}
+  .career-availability{color:#f2efe6; font-size:17px; margin:0 0 28px;}
   .career-section-heading{margin-bottom:12px;}
   .career-section-label{color:var(--forest-700); font-size:13px; font-weight:700; text-transform:uppercase; margin:0 0 8px;}
   .career-page .career-card h2{font-size:28px; line-height:1.25; margin:0; color:var(--ink);}
@@ -704,7 +705,8 @@
   .gallery-page .page-hero,
   .about-page .page-hero,
   .career-page .page-hero,
-  .products-page .page-hero{
+  .products-page .page-hero,
+  .services-page .page-hero{
     min-height:0; padding:58px 0 50px;
   }
   .contact-page .contact-shell{background:var(--stone-100); padding:64px 0 88px;}
