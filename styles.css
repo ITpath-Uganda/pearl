@@ -20,27 +20,7 @@
     --font-display:'Manrope', 'Segoe UI', system-ui, sans-serif;
     --font-body:'Rubik', 'Segoe UI', system-ui, sans-serif;
   }
-  :root:not([data-theme="light"]){
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --stone-100:#14181a;
-      --stone-200:#191f1c;
-      --white:#1d2320;
-      --ink:#f2efe6;
-      --ink-soft:#c7c2b3;
-      --line:#333c37;
-    }
-  }
-  :root[data-theme="dark"]{
-    --stone-100:#14181a;
-    --stone-200:#191f1c;
-    --white:#1d2320;
-    --ink:#f2efe6;
-    --ink-soft:#c7c2b3;
-    --line:#333c37;
-  }
+  :root{color-scheme:light;}
 
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -719,7 +699,7 @@
   /* ---------- Contact ---------- */
   .contact{background:var(--stone-100);}
   .contact-page .page-hero{padding:58px 0 50px; background-color: #17221d;}
-  .contact-page .page-hero .kicker{color:var(--forest-500); font-size:clamp(36px,4vw,52px); line-height:1.12;}
+  .contact-page .page-hero .kicker{color:#e7c14d; font-size:clamp(36px,4vw,52px); line-height:1.12;}
   .contact-page .page-hero h1{font-size:18px; line-height:1.5; max-width:52ch; margin-bottom:0;}
   .gallery-page .page-hero,
   .about-page .page-hero,
